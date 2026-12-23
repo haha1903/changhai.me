@@ -57,7 +57,7 @@ npx wrangler pages functions build --outdir .wrangler/check
 
 ## Cloudflare 部署
 
-Cloudflare Pages project `changhai-me` serves [changhai.me](https://changhai.me/) and [changhai-me.pages.dev](https://changhai-me.pages.dev/). The D1 binding `DB` uses `gaokao-kg` in production and `gaokao-kg-preview` in preview.
+项目名 `changhai-me`，临时域名 [changhai-me.pages.dev](https://changhai-me.pages.dev/)，正式域名 `changhai.me`。生产数据库 `gaokao-kg`；预览数据库 `gaokao-kg-preview`，两者相互独立。
 
 本项目通过 GitHub Actions 调用 Wrangler Direct Upload 自动发布：**推送或合并到 `main` → 测试、构建和 Functions 编译通过 → 部署 Cloudflare Pages → 检查新部署的 D1 API**。PR 只运行检查，其他分支不会更新正式站点；也可以在 Actions 的 `Check and deploy site` 中选择 `main` 手动触发。连续的生产运行会排队，避免同时上传。
 
