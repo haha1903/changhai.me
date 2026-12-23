@@ -2,7 +2,7 @@
 
 把上海高考理科知识组织成可交互的知识图谱：分层学习、关系网络、公式推导和个人批注。
 
-在线访问：[kg.changhai.me](https://kg.changhai.me/)。参考 Justin3go 的留白、排版和个人站气质，采用蓝白纸张风格，适配手机与桌面。
+在线访问：[changhai.me](https://changhai.me/)。参考 Justin3go 的留白、排版和个人站气质，采用蓝白纸张风格，适配手机与桌面。
 
 首页插画、电磁轨道和学习路径随原生滚动推进，章节导航吸顶并标记当前位置。手机减小位移；系统开启“减少动态效果”时展示完整静态图案。脚本未加载时，正文和导航仍可使用。
 
@@ -57,7 +57,7 @@ npx wrangler pages functions build --outdir .wrangler/check
 
 ## Cloudflare 部署
 
-项目名 `gaokao-kg`，临时域名 [gaokao-kg.pages.dev](https://gaokao-kg.pages.dev/)，正式域名 `kg.changhai.me`。生产数据库 `gaokao-kg`；预览数据库 `gaokao-kg-preview`，两者相互独立。
+Cloudflare Pages project `changhai-me` serves [changhai.me](https://changhai.me/) and [changhai-me.pages.dev](https://changhai-me.pages.dev/). The D1 binding `DB` uses `gaokao-kg` in production and `gaokao-kg-preview` in preview.
 
 本项目通过 GitHub Actions 调用 Wrangler Direct Upload 自动发布：**推送或合并到 `main` → 测试、构建和 Functions 编译通过 → 部署 Cloudflare Pages → 检查新部署的 D1 API**。PR 只运行检查，其他分支不会更新正式站点；也可以在 Actions 的 `Check and deploy site` 中选择 `main` 手动触发。连续的生产运行会排队，避免同时上传。
 
