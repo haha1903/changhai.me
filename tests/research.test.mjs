@@ -57,3 +57,22 @@ test('only authenticated GET returns the note and it cannot be cached', async ()
     assert.equal(await result.text(), method === 'GET' && path === '/' ? page : '');
   }
 });
+
+test('the private reader authorizes only the supplied script and needs no asset requests', async () => {
+  const template = '<link rel="stylesheet" href="../../../worker/reader.css">' +
+    '<main>Example</main><script src="../../../worker/reader.js"></script>';
+  const reader = { css: 'main { margin: auto; }', js: 'const sample = "$&";' };
+  const site = researchSite(template, reader);
+  const response = await site.fetch(new Request(origin, { headers }), env);
+  assertPrivate(response);
+  const policy = response.headers.get('Content-Security-Policy');
+  const hash = createHash('sha256').update(reader.js).digest('base64');
+  assert.equal(policy.split('; ').find(v => v.startsWith('script-src')), `script-src 'sha256-${hash}'`);
+  assert.equal(await response.text(),
+    `<style>${reader.css}</style><main>Example</main><script>${reader.js}</script>`);
+  const anonymous = await site.fetch(new Request(origin), env);
+  assert.equal(anonymous.status, 401);
+  assert.equal(await anonymous.text(), '');
+  assert.throws(() => researchSite(page, reader), /Missing reader assets/);
+  assert.throws(() => researchSite(template.split('<script')[0], reader), /Missing reader assets/);
+});

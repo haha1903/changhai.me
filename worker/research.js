@@ -1,7 +1,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { Buffer } from 'node:buffer';
 
-const headers = {
+const baseHeaders = {
   'Cache-Control': 'private, no-store, no-transform',
   'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
   'Referrer-Policy': 'no-referrer',
@@ -12,7 +12,19 @@ const headers = {
 };
 
 // The private entry module supplies the page as text, never as a public asset.
-export function researchSite(page) {
+export function researchSite(page, reader) {
+  const headers = { ...baseHeaders };
+  if (reader) {
+    const style = '<link rel="stylesheet" href="../../../worker/reader.css">';
+    const script = '<script src="../../../worker/reader.js"></script>';
+    if (!page.includes(style) || !page.includes(script)) throw new Error('Missing reader assets');
+    // Authorize only the reviewed local script, never scripts found in the notes.
+    const hash = createHash('sha256').update(reader.js).digest('base64');
+    headers['Content-Security-Policy'] += `; script-src 'sha256-${hash}'`;
+    page = page.replace(style, () => `<style>${reader.css}</style>`)
+      .replace(script, () => `<script>${reader.js}</script>`);
+  }
+
   return {
     async fetch(request, env) {
       const url = new URL(request.url);
