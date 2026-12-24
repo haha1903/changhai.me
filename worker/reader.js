@@ -18,6 +18,9 @@
   const portable = matchMedia('(max-width: 880px)');
   const edge = () => mast.getBoundingClientRect().bottom;
   let active, pending = false;
+  // Native Back and Forward can leave an entry without a link click.
+  const positions = new Map();
+  let entry = history.state?.entry ?? 0;
 
   function current() {
     const line = edge() + 70;
@@ -36,6 +39,7 @@
     const end = root.scrollHeight - innerHeight;
     const progress = end > 0 ? Math.min(1, Math.max(0, scrollY / end)) : 0;
     const item = progress >= .9999 ? stops.at(-1) : current();
+    positions.set(entry, spot(item));
     const section = item?.closest('section') ?? document.body;
     const travel = Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
     root.style.setProperty('--progress', progress);
@@ -102,8 +106,8 @@
   portable.addEventListener('change', closePanels);
 
   // A section-relative offset survives changes in the height of preceding sections.
-  function spot() {
-    const item = current() ?? document.body;
+  function spot(stop) {
+    const item = stop ?? document.body;
     return { id: item.id, offset: item.getBoundingClientRect().top - edge() };
   }
   function restore(position) {
@@ -119,7 +123,7 @@
     queueFollow();
   }
   function resize(step) {
-    const before = spot();
+    const before = spot(current());
     const size = Number(byId('size').value) + step;
     root.style.setProperty('--size', size + 'px');
     byId('size').value = size;
@@ -174,25 +178,30 @@
     if (!item) return;
     event.preventDefault();
     closePanels();
-    history.replaceState({ ...history.state, spot: spot() }, '');
-    history.pushState({ jumped: true }, '', link.hash);
+    savePosition();
+    entry++;
+    positions.delete(entry);
+    history.pushState({ jumped: true, entry }, '', link.hash);
     resume.hidden = false;
     go(item, true);
   });
+  function savePosition() {
+    const position = spot(current());
+    positions.set(entry, position);
+    history.replaceState({ ...history.state, entry, spot: position }, '');
+  }
+  function readEntry() {
+    closePanels();
+    entry = history.state?.entry ?? 0;
+    resume.hidden = !history.state?.jumped;
+    const position = positions.get(entry) ?? history.state?.spot;
+    if (position && byId(position.id)) restore(position);
+    else if (location.hash) go(byId(location.hash.slice(1)) ?? document.body, false);
+    queueFollow();
+  }
   history.scrollRestoration = 'manual';
   resume.onclick = () => history.back();
-  addEventListener('popstate', event => {
-    closePanels();
-    const entry = event.state;
-    resume.hidden = !entry?.jumped;
-    if (entry?.spot && byId(entry.spot.id)) {
-      restore(entry.spot);
-    } else {
-      go(byId(location.hash.slice(1)) ?? document.body, false);
-    }
-  });
-  resume.hidden = !history.state?.jumped;
-  const start = byId(location.hash.slice(1));
-  if (start) go(start, false);
-  follow();
+  addEventListener('pagehide', savePosition);
+  addEventListener('popstate', readEntry);
+  readEntry();
 })();
