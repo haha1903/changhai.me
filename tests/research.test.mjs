@@ -10,6 +10,18 @@ const payload = btoa('reader:test-only');
 const env = { AUTH_HASH: createHash('sha256').update(payload).digest('hex') };
 const headers = { Authorization: 'Basic ' + payload };
 
+function assertPrivate(response) {
+  const headers = response.headers;
+  assert.equal(headers.get('Cache-Control'), 'private, no-store, no-transform');
+  assert.equal(headers.get('Referrer-Policy'), 'no-referrer');
+  assert.equal(headers.get('Vary'), 'Authorization');
+  assert.equal(headers.get('Strict-Transport-Security'), 'max-age=31536000');
+  assert.equal(headers.get('X-Robots-Tag'), 'noindex, nofollow, noarchive');
+  assert.equal(headers.get('X-Content-Type-Options'), 'nosniff');
+  assert.match(headers.get('Content-Security-Policy'), /default-src 'none'/);
+  assert.match(headers.get('Content-Security-Policy'), /frame-ancestors 'none'/);
+}
+
 test('a browser challenge guards the whole hostname without sending page data', async () => {
   for (const path of ['/', '/notes.html', '/assets/']) {
     for (const value of ['', 'Bearer token', 'Basic !!!', 'Basic ' + btoa('reader:wrong')]) {
@@ -17,7 +29,7 @@ test('a browser challenge guards the whole hostname without sending page data', 
       const response = await worker.fetch(request, env);
       assert.equal(response.status, 401);
       assert.match(response.headers.get('WWW-Authenticate'), /^Basic realm="Research"/);
-      assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
+      assertPrivate(response);
       assert.equal(await response.text(), '');
     }
   }
@@ -39,8 +51,9 @@ test('only authenticated GET returns the note and it cannot be cached', async ()
     ['POST', '/', 405], ['GET', '/extra', 404]]) {
     const result = await worker.fetch(new Request(origin + path, { method, headers }), env);
     assert.equal(result.status, status);
-    assert.equal(result.headers.get('Cache-Control'), 'private, no-store');
-    assert.equal(result.headers.get('Referrer-Policy'), 'no-referrer');
+    assertPrivate(result);
+    if (status === 200) assert.equal(result.headers.get('Content-Type'), 'text/html; charset=utf-8');
+    if (status === 405) assert.equal(result.headers.get('Allow'), 'GET, HEAD');
     assert.equal(await result.text(), method === 'GET' && path === '/' ? page : '');
   }
 });
