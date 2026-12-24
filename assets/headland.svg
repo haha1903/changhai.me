@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 380" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <path d="M0 0v4" stroke="#285776" stroke-width="1.25"/>
+    </pattern>
+    <pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)">
+      <path d="M0 0v5" stroke="#faf9f4" stroke-width="1"/>
+    </pattern>
+    <pattern id="sea" width="121" height="17" patternUnits="userSpaceOnUse">
+      <path d="M0 2h13m9 0h77m8 0h14M8 6h39m-13 3h44m8-3h27M0 13h33m16 0h12m8 1h39m8-1h5" stroke="#315e78" stroke-width="1.1"/>
+    </pattern>
+    <path id="reef" d="m308 268 32-7 24-17 22-3 13-14 19-6 14-17 21 1 19-8 22 2 15-4 26 9 21 13 9 26 30 18 13 8z"/>
+    <path id="gull" d="M0 2Q7-1 13 6 15 1 24 0" stroke="#234861" stroke-width="2"/>
+  </defs>
+  <circle cx="269" cy="140" r="67" fill="#e2754d"/>
+  <g stroke="#faf9f4" stroke-width="1.6">
+    <path d="M201 126h46m-42 4h52m-52 6h19m52 23h62m-27-5h24m-40 9h41m-29 6h24m-117 6h77m-74 5h101m-96 5h96m-90 5h88m-79 5h66m-60 5h57"/>
+  </g>
+  <g stroke="#78939f" stroke-width="1.2">
+    <path d="M149 130h49m-32-4h31m-74 10h78m-36 7h19m97-92h77m-41 5h60m-44 6h12m-14 97h39m-26-5h16M28 205h87m-69-5h44m-14-6h58"/>
+    <path d="M63 235q26-3 55-13l10 1q23-12 48-9l42-16 14 3 13-4 28 8 17-1 49 14 47 10v12H63z" fill="#d8e2e1" stroke="none"/>
+    <path d="m117 239 40-7 37-12 29 3 44-10 14 3 18-8 41-1 8-5 45 6 20 30" stroke="none" fill="#adc3ca"/>
+    <path d="M156 230h46m12 0h74m-46-5h72m-136 10h53m10 0h114" stroke="#faf9f4"/>
+  </g>
+  <g fill="#f9f8ef" stroke="#204965" stroke-width="2">
+    <path d="M47 240h563" stroke-width="1.2"/>
+    <path d="M28 244h580l32 42-47 5-49 17-108 2-86 29-99 7-92-16-51-20-33-38z" fill="url(#sea)" stroke="none"/>
+    <path d="M12 255h42m-21 7h48m-18 20h63m-39 16h84m-94 5h31m17 14h67m-43 6h58m-20 9h84m-46 9h29m17 10h58m-40 5h27m22-14h37m-3-8h42m-27-6h56m-28-6h65m-39-5h42m21-3h23m33-14h72m-18-5h63m-33-18h28" stroke-width="1.4"/>
+    <path d="M162 276h73l-13 10h-51z" fill="#204965"/>
+    <path d="M201 196v79m-3-68-33 63q18-6 33 0zm7 13 25 50q-10-4-25 0z"/>
+    <path d="M205 220v50q15-4 25 0z" fill="url(#hatch)"/>
+    <path d="M201 196l-15 4 15 4" stroke="#bd502e" fill="#db643d"/>
+    <path d="M170 289h65m-57 4h20m9 0h16m-54 4h33m-13 5h40" stroke-width="1.4"/>
+    <path d="M410 197v-22l13-13 19 10v28m-32-23 12-13 13 13v20" fill="#faf9f4"/>
+    <path d="m407 177 15-16h25l12 15h-24l-13-12-12 13z" fill="#234861"/>
+    <path d="M420 199v-15h5v15m13-14h3m-3 4h3"/>
+    <path d="M443 201 455 94h25l13 109z"/>
+    <path d="m471 95 9-1 13 109-19-1z" stroke="none" fill="url(#hatch)"/>
+    <path d="M448 150h39l3 17h-44zM452 115h31l2 15h-35z" fill="#295472"/>
+    <path d="M464 140v4m0 29v4m0-72v4" stroke-width="4"/>
+    <path d="M459 201v-12a5 5 0 0 1 10 0v12" fill="#234861"/>
+    <path d="M446 90h43l-8 7h-27zM454 89V65h27v24"/>
+    <path d="M460 69h15v15h-15z" fill="#edaf65"/>
+    <path d="M468 69v15M445 90V80h45v10m-40 0V80m35 10V80M467 55V39"/>
+    <path d="m449 65 18-13 19 13z" fill="#234861"/>
+    <circle cx="467" cy="49" r="3" fill="#234861"/>
+    <path d="M493 73h22m-21-6 13-4m-14 16 13 4M441 73h-22m23-6-13-4m14 16-13 4" stroke="#c98a52" stroke-width="1.5"/>
+    <use href="#reef" fill="#faf9f4"/>
+    <use href="#reef" fill="url(#hatch)"/>
+    <path d="m324 268 36-16 26-4 27-24 36-14 14 2 18-10 19 5 10-6 18 6 11 14 28 31 16 3 25 14z" fill="#244d67"/>
+    <path d="m361 267 27-17 22-3 13-13 17-1 15-16 9-2 6-4 10 1-21 33 24-15 15-16 10 9 23 2 44 44z" stroke="none" fill="url(#shade)"/>
+    <path d="m356 268 29-9 18-15 29-6 18-19m3 47 15-14 18-9 18-26m-4 41 15-16 7-16m5 1-4 13 24 25m11-2-7-9m-126-9 14-3m-47 23 14-7 16-1" stroke="#e2eae9" stroke-width="1.4"/>
+    <path d="m284 271 10-8 13 2 11 6zm70 6 13-6 21 6zm198-3 25-9 14 6 19-1 10 5z" fill="#234861"/>
+    <path d="M305 273h43m35 1h129m-83 5h97m-132 4h81m-51 5h58m-45 5h41m-78 4h61m-50 4h21m-14 6h40" stroke-width="2.5"/>
+  </g>
+  <use href="#gull" transform="translate(341 96) rotate(-14)"/>
+  <use href="#gull" transform="translate(370 112) scale(.72)"/>
+  <use href="#gull" transform="translate(319 110) scale(.64)"/>
+  <use href="#gull" transform="translate(144 165) rotate(10) scale(.64)"/>
+  <use href="#gull" transform="translate(120 177) scale(.8)"/>
+</svg>

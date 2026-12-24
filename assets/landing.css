@@ -1,0 +1,59 @@
+:root {
+  color-scheme: light;
+  --paper: #faf9f4;
+  --ink: #152f45;
+  --blue: #285776;
+  --muted: #53636b;
+  --line: #c8d0cf;
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { width: min(1120px, 86%); margin: auto; }
+a { text-decoration: none; color: inherit; }
+a:focus-visible { outline: 3px solid #af4625; outline-offset: 5px; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+header, footer, .brand, .github, .caption, h2 { display: flex; align-items: center; }
+header, footer, h2 { justify-content: space-between; }
+header { padding: 29px 0; border-bottom: 1px solid var(--line); }
+.brand { gap: 13px; font: bold 24px Georgia, serif; letter-spacing: -.9px; }
+.github { gap: 8px; font-size: 15px; font-weight: 500; }
+.github svg, .lock { width: 15px; height: 15px; }
+.intro { display: grid; grid-template-columns: 43% 57%; align-items: center; padding: 3.2% 0 2.4%; }
+.landscape { width: 100%; height: auto; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; margin: 0; font-weight: normal; }
+h1 { font-size: clamp(58px, 7.25vw, 96px); letter-spacing: -.065em; line-height: 1.1; }
+em { color: var(--blue); }
+p { margin: 0; max-width: 40ch; color: var(--muted); text-wrap: pretty; }
+.intro p { margin-top: 23px; max-width: 32ch; font-size: clamp(18px, 1.64vw, 21px); line-height: 1.58; }
+nav { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--ink); padding: 36px 0 39px; }
+nav a:first-child { padding-right: 9%; }
+nav a:last-child { border-left: 1px solid var(--line); padding-left: 9%; }
+.caption { gap: 9px; color: var(--blue); font: 12px/1.4 'SFMono-Regular', Consolas, monospace; letter-spacing: .11em; text-transform: uppercase; }
+.caption svg:first-child { width: 39px; height: 39px; margin-right: 7px; margin-left: -3px; fill: var(--paper); stroke-width: 2; }
+.solid { fill: currentColor; }
+h2 { gap: .5em; margin: 17px 0 10px; font-size: clamp(29px, 3.16vw, 41px); letter-spacing: -.044em; line-height: 1.15; }
+.arrow { width: .74em; height: .74em; stroke-width: 1.45; }
+footer { padding: 24px 0 32px; color: var(--muted); font-size: 14px; }
+.github:hover, footer a:hover, nav a:hover h2 { color: #ac4523; }
+@media (prefers-reduced-motion: no-preference) {
+  .arrow { transition: transform .2s ease; }
+  nav a:hover .arrow { transform: translateX(5px); }
+}
+@media (max-width: 760px) {
+  body { width: min(88%, 560px); }
+  header { padding: 18px 0; }
+  .brand { gap: 9px; font-size: 21px; }
+  .brand img { width: 34px; height: 34px; }
+  .intro { display: block; padding: 42px 0 15px; }
+  h1 { font-size: clamp(52px, 14vw, 75px); }
+  .intro p { margin-top: 14px; font-size: 18px; }
+  .landscape { display: block; width: 100%; max-width: 440px; margin: 6px auto 0; }
+  nav { display: block; padding: 0; }
+  nav a:first-child, nav a:last-child { display: block; padding: 25px 0 28px; border-left: none; }
+  nav a:last-child { border-top: 1px solid var(--line); }
+  h2 { margin: 14px 0 9px; font-size: clamp(26px, 7.9vw, 36px); }
+  .caption { font-size: 11px; }
+  .caption svg:first-child { width: 32px; height: 32px; }
+}

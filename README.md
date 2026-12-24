@@ -1,8 +1,14 @@
-# 上海高考知识图谱
+# changhai.me
+
+[Personal homepage](https://changhai.me/) · [Knowledge Graph](https://changhai.me/knowledge/) · [Private research](https://research.changhai.me/)
+
+The public Pages build includes only the homepage, graph, assets and study pages. The research link leads to a separate Worker. The private HTML and credentials never enter this repository, Pages or GitHub Actions.
+
+## 上海高考知识图谱
 
 把上海高考理科知识组织成可交互的知识图谱：分层学习、关系网络、公式推导和个人批注。
 
-在线访问：[changhai.me](https://changhai.me/)。参考 Justin3go 的留白、排版和个人站气质，采用蓝白纸张风格，适配手机与桌面。
+在线访问：[changhai.me/knowledge/](https://changhai.me/knowledge/)。参考 Justin3go 的留白、排版和个人站气质，采用蓝白纸张风格，适配手机与桌面。
 
 首页插画、电磁轨道和学习路径随原生滚动推进，章节导航吸顶并标记当前位置。手机减小位移；系统开启“减少动态效果”时展示完整静态图案。脚本未加载时，正文和导航仍可使用。
 
@@ -22,7 +28,9 @@
 ## 项目结构
 
 ```text
-index.html                         首页
+index.html                         Personal homepage
+knowledge/index.html               Knowledge Graph
+worker/research.js                 Private site request handler
 assets/                            共享样式、插画、批注同步客户端
 physics/electromagnetism/           电磁学：25 个节点、88 条关系、4 层路径
   index.html                       学习页面
